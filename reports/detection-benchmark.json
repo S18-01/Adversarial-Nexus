@@ -1,0 +1,159 @@
+{
+  "scope": "Labeled synthetic benchmark",
+  "total_cases": 16,
+  "true_positives": 7,
+  "true_negatives": 5,
+  "false_positives": 2,
+  "false_negatives": 2,
+  "accuracy": 75.0,
+  "precision": 77.78,
+  "recall": 77.78,
+  "f1_score": 77.78,
+  "duration_ms": 13.43,
+  "results": [
+    {
+      "case_id": "AUTH-01",
+      "category": "Authentication",
+      "value": 35,
+      "threshold": 10,
+      "expected": 1,
+      "predicted": 1,
+      "outcome": "TRUE_POSITIVE"
+    },
+    {
+      "case_id": "AUTH-02",
+      "category": "Authentication",
+      "value": 18,
+      "threshold": 10,
+      "expected": 1,
+      "predicted": 1,
+      "outcome": "TRUE_POSITIVE"
+    },
+    {
+      "case_id": "AUTH-03",
+      "category": "Authentication",
+      "value": 3,
+      "threshold": 10,
+      "expected": 0,
+      "predicted": 0,
+      "outcome": "TRUE_NEGATIVE"
+    },
+    {
+      "case_id": "AUTH-04",
+      "category": "Authentication",
+      "value": 8,
+      "threshold": 10,
+      "expected": 1,
+      "predicted": 0,
+      "outcome": "FALSE_NEGATIVE"
+    },
+    {
+      "case_id": "IAM-01",
+      "category": "Access Control",
+      "value": 18,
+      "threshold": 5,
+      "expected": 1,
+      "predicted": 1,
+      "outcome": "TRUE_POSITIVE"
+    },
+    {
+      "case_id": "IAM-02",
+      "category": "Access Control",
+      "value": 1,
+      "threshold": 5,
+      "expected": 0,
+      "predicted": 0,
+      "outcome": "TRUE_NEGATIVE"
+    },
+    {
+      "case_id": "IAM-03",
+      "category": "Access Control",
+      "value": 6,
+      "threshold": 5,
+      "expected": 0,
+      "predicted": 1,
+      "outcome": "FALSE_POSITIVE"
+    },
+    {
+      "case_id": "CLOUD-01",
+      "category": "Cloud Policy",
+      "value": 25,
+      "threshold": 8,
+      "expected": 1,
+      "predicted": 1,
+      "outcome": "TRUE_POSITIVE"
+    },
+    {
+      "case_id": "CLOUD-02",
+      "category": "Cloud Policy",
+      "value": 2,
+      "threshold": 8,
+      "expected": 0,
+      "predicted": 0,
+      "outcome": "TRUE_NEGATIVE"
+    },
+    {
+      "case_id": "CLOUD-03",
+      "category": "Cloud Policy",
+      "value": 7,
+      "threshold": 8,
+      "expected": 1,
+      "predicted": 0,
+      "outcome": "FALSE_NEGATIVE"
+    },
+    {
+      "case_id": "AI-01",
+      "category": "AI Security",
+      "value": 20,
+      "threshold": 5,
+      "expected": 1,
+      "predicted": 1,
+      "outcome": "TRUE_POSITIVE"
+    },
+    {
+      "case_id": "AI-02",
+      "category": "AI Security",
+      "value": 1,
+      "threshold": 5,
+      "expected": 0,
+      "predicted": 0,
+      "outcome": "TRUE_NEGATIVE"
+    },
+    {
+      "case_id": "AI-03",
+      "category": "AI Security",
+      "value": 6,
+      "threshold": 5,
+      "expected": 0,
+      "predicted": 1,
+      "outcome": "FALSE_POSITIVE"
+    },
+    {
+      "case_id": "AI-04",
+      "category": "AI Security",
+      "value": 15,
+      "threshold": 5,
+      "expected": 1,
+      "predicted": 1,
+      "outcome": "TRUE_POSITIVE"
+    },
+    {
+      "case_id": "AUTH-05",
+      "category": "Authentication",
+      "value": 2,
+      "threshold": 10,
+      "expected": 0,
+      "predicted": 0,
+      "outcome": "TRUE_NEGATIVE"
+    },
+    {
+      "case_id": "IAM-04",
+      "category": "Access Control",
+      "value": 12,
+      "threshold": 5,
+      "expected": 1,
+      "predicted": 1,
+      "outcome": "TRUE_POSITIVE"
+    }
+  ]
+}

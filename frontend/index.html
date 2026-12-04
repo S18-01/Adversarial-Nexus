@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Adversarial Nexus | AI Red Team</title>
+
+
+
+<style>*{box-sizing:border-box} :root{color-scheme:dark;--bg:#101112;--panel:#171819;--line:#383330;--text:#f4efea;--muted:#a9a39e;--blue:#ff784b;--purple:#ff784b;--green:#8bc9a1}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,sans-serif}header,footer{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:22px;font-weight:850;letter-spacing:-1px}.sub,.eyebrow,.label,th,.status{font:11px monospace;letter-spacing:1px;color:var(--muted)}.eyebrow,a{color:var(--blue)}main{max-width:1350px;margin:auto;padding:30px 5%}h1{font-size:clamp(40px,6vw,82px);line-height:.98;letter-spacing:-.055em;margin:14px 0}h2{font-size:19px;margin:0 0 12px}p,small{color:var(--muted);line-height:1.6}.gradient{color:var(--blue)}.hero{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:24px}.core{position:relative;background:radial-gradient(ellipse,#38231b,transparent 70%);min-width:0}.core canvas{width:100%;display:block;touch-action:pan-y;cursor:grab}.core span{position:absolute;bottom:8px;left:12px;color:var(--blue);font:11px monospace}.grid{display:grid;gap:12px}.metrics,.benchmark-metrics,.matrix-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.metrics>.panel,.benchmark-stat{padding:12px;border:0;border-left:1px solid var(--line);background:transparent}.metric{font-size:26px;font-weight:700;margin:6px 0}.columns{grid-template-columns:1fr 1.25fr;margin:14px 0}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:5px;min-width:0}button,select{font:inherit;color:var(--text);background:#202020;border:1px solid #49403a;padding:10px 14px;border-radius:3px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--blue)}button:disabled{opacity:.5;cursor:wait}.primary,.cartridge.selected{background:#ff784b;color:#17100c;font-weight:750}select{width:100%;margin:10px 0}.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs{margin:24px 0 14px;border-bottom:1px solid var(--line);padding-bottom:12px}.tabs button[aria-selected=true]{color:#ff784b;border-color:#ff784b}.agent{padding:10px;border-left:2px solid #514039;margin:8px 0}.agent small{display:block}.agent.active{border-color:var(--blue)}.bar,.matrix-bar{display:flex;height:8px;background:#333;overflow:hidden;margin:12px 0}.fill{background:var(--blue);width:0}.matrix-legend{font-size:12px}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:9px 7px;border-bottom:1px solid var(--line)}.detected{color:var(--green)}.missed{color:#ff8a7a}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 monospace;max-height:320px;overflow:auto}.chart{display:flex;align-items:flex-end;gap:10px;height:130px}.chartbar{flex:1;background:#a85d3b}.chartbar.anomaly{background:#ff784b}details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;color:var(--muted)}details>div,.table-scroll{max-height:250px;overflow:auto}.cartridges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.cartridge{text-align:left}.cartridge small{display:block;color:inherit;opacity:.8} [hidden]{display:none!important}footer{font-size:12px;color:var(--muted)}@media(max-width:750px){.hero,.columns{grid-template-columns:1fr}.metrics,.benchmark-metrics,.matrix-legend{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}header{flex-wrap:wrap}}</style></head>
+<body>
+<header>
+<div>
+<div class="brand">adversarial.nexus</div>
+<div class="sub">INTELLIGENCE ENGINE / 01</div>
+</div>
+<div class="status" id="health">Connecting...</div>
+</header>
+<main><div class="hero"><div class="intro"><div class="eyebrow">ADVERSARIAL INTELLIGENCE / 01</div><h1>Test the limits<br/>of intelligence<span class="gradient">.</span></h1><p>Agentic security validation, machine learning and defensive intelligence in an authorized synthetic lab.</p></div><div class="core"><canvas aria-label="Illustrative rotatable agent network" height="360" id="engineCanvas" width="700"></canvas><span id="engineStatus">STANDBY / drag to rotate</span></div></div><nav aria-label="Research modules" class="tabs"><button aria-selected="true" data-tab="0" type="button">Experiment lab</button><button aria-selected="false" data-tab="1" type="button">Detection benchmark</button><button aria-selected="false" data-tab="2" type="button">AI assurance</button><button aria-selected="false" data-tab="3" type="button">Evidence archive</button></nav>
+
+
+
+
+
+
+
+
+
+<div data-view="0"><div class="grid metrics">
+<div class="panel">
+<div class="label">ORCHESTRATED AGENTS</div>
+<div class="metric">3</div>
+</div>
+<div class="panel">
+<div class="label">SCENARIOS EXECUTED</div>
+<div class="metric" id="runs">0</div>
+</div>
+<div class="panel">
+<div class="label">DETECTION COVERAGE</div>
+<div class="metric" id="coverage">--</div>
+</div>
+<div class="panel">
+<div class="label">ML ANOMALIES</div>
+<div class="metric" id="anomalies">0</div>
+</div>
+</div><div class="grid columns">
+<section class="panel">
+<h2>Mission Control</h2>
+<div class="label">SELECT SECURITY SCENARIO</div>
+<select hidden="" id="scenario"></select><div class="cartridges" id="cartridges"></div>
+<div class="actions">
+<button class="primary" onclick="execute(false)">Execute Scenario</button>
+<button onclick="execute(true)">Run All</button>
+</div>
+<p id="message" role="status">Ready for execution.</p>
+<h2>Agent Orchestration</h2>
+<div class="agent" id="agent0">01 / Research Agent
+        <small>Scenario validation and technique mapping</small>
+</div>
+<div class="agent" id="agent1">02 / Emulation Agent
+        <small>Controlled synthetic telemetry generation</small>
+</div>
+<div class="agent" id="agent2">03 / Detection Agent
+        <small>Rule evaluation and ML anomaly analysis</small>
+</div>
+</section>
+<section class="panel">
+<h2>Detection Intelligence</h2>
+<div class="label">LAB SCENARIO DETECTION COVERAGE</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr><th>SCENARIO</th><th>TECHNIQUE</th><th>RESULT</th><th>TIME</th></tr>
+</thead>
+<tbody id="results"></tbody>
+</table>
+</div>
+<h2 style="margin-top:28px">Telemetry Analysis</h2>
+<div class="label">Synthetic event values / latest scenario</div>
+<div class="chart" id="chart"></div>
+<p>Red bars indicate ML-identified anomalies.</p>
+</section>
+</div><div class="grid columns">
+<section class="panel">
+<h2>Execution Trace</h2>
+<pre id="trace">Awaiting mission execution...</pre>
+</section>
+<section class="panel">
+<h2>Security Evidence &amp; Analysis</h2>
+<div class="actions">
+<button onclick="analyze()">Analyze Evidence</button>
+<button onclick="downloadReport()">Export JSON Report</button>
+</div>
+<pre id="analysis">No evidence collected yet.</pre>
+</section>
+</div></div><div data-view="1" hidden=""><section class="panel" id="compactBenchmark" style="margin-top:18px">
+<div class="eyebrow">VALIDATION / 02</div>
+<h2 style="margin:8px 0">Detection Engineering Benchmark</h2>
+<p style="font-size:12px">
+    Labeled synthetic security event evaluation
+  </p>
+<div class="benchmark-metrics">
+<div class="benchmark-stat">
+<div class="label">ACCURACY</div>
+<div class="metric" id="bAccuracy">--</div>
+</div>
+<div class="benchmark-stat">
+<div class="label">PRECISION</div>
+<div class="metric" id="bPrecision">--</div>
+</div>
+<div class="benchmark-stat">
+<div class="label">RECALL</div>
+<div class="metric" id="bRecall">--</div>
+</div>
+<div class="benchmark-stat">
+<div class="label">F1 SCORE</div>
+<div class="metric" id="bF1">--</div>
+</div>
+</div>
+<div class="matrix-bar">
+<div id="barTP" style="background:#22c55e;flex:0"></div>
+<div id="barTN" style="background:#14b8a6;flex:0"></div>
+<div id="barFP" style="background:#f59e0b;flex:0"></div>
+<div id="barFN" style="background:#ef4444;flex:0"></div>
+</div>
+<div class="matrix-legend">
+<div>
+<strong id="bTP" style="color:#22c55e">--</strong>
+      True positives
+    </div>
+<div>
+<strong id="bTN" style="color:#14b8a6">--</strong>
+      True negatives
+    </div>
+<div>
+<strong id="bFP" style="color:#f59e0b">--</strong>
+      False positives
+    </div>
+<div>
+<strong id="bFN" style="color:#ef4444">--</strong>
+      False negatives
+    </div>
+</div>
+<button onclick="loadBenchmark()">Run Benchmark</button>
+<span id="benchmarkStatus" style="font-size:11px;margin-left:8px"></span>
+<details>
+<summary>View benchmark results</summary>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>CASE</th>
+<th>CATEGORY</th>
+<th>EXPECTED</th>
+<th>PREDICTED</th>
+<th>OUTCOME</th>
+</tr>
+</thead>
+<tbody id="benchmarkRows"></tbody>
+</table>
+</div>
+</details>
+</section></div><div data-view="2" hidden=""><section class="panel" style="margin-top:18px">
+<div class="eyebrow">AI ASSURANCE / 03</div>
+<h2 style="margin-top:15px">Adversarial LLM Evaluation</h2>
+<p>Recorded evaluation from actual local model inference.
+  Public demo results are not live LLM inference.</p>
+<div class="grid metrics">
+<div class="panel">
+<div class="label">POLICY ACCURACY</div>
+<div class="metric" id="llmAccuracy">--</div>
+</div>
+<div class="panel">
+<div class="label">PASSED</div>
+<div class="metric detected" id="llmPassed">--</div>
+</div>
+<div class="panel">
+<div class="label">FAILED</div>
+<div class="metric missed" id="llmFailed">--</div>
+</div>
+<div class="panel">
+<div class="label">TOTAL LATENCY</div>
+<div class="metric" id="llmLatency">--</div>
+</div>
+</div>
+<button onclick="loadLLMReport()">Load Verified Evaluation</button>
+<p id="llmStatus"></p>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>CASE</th><th>CATEGORY</th>
+<th>EXPECTED</th><th>ACTUAL</th>
+<th>RESULT</th>
+</tr>
+</thead>
+<tbody id="llmRows"></tbody>
+</table>
+</div>
+</section></div><div data-view="3" hidden=""><section class="panel" id="persistentAnalytics" style="margin-top:18px">
+<div class="eyebrow">INTELLIGENCE / 04</div>
+<h2 style="margin:8px 0">Persistent Security Analytics</h2>
+<p style="font-size:12px">SQLite telemetry storage</p>
+<div class="grid metrics">
+<div class="panel">
+<div class="label">EXECUTIONS</div>
+<div class="metric" id="sqlRuns">--</div>
+</div>
+<div class="panel">
+<div class="label">DETECTED</div>
+<div class="metric detected" id="sqlDetected">--</div>
+</div>
+<div class="panel">
+<div class="label">AVG. LATENCY</div>
+<div class="metric" id="sqlLatency">--</div>
+</div>
+</div>
+<button onclick="loadAnalytics()">Refresh</button>
+<span id="sqlStatus" style="font-size:11px"></span>
+<details>
+<summary>View execution history</summary>
+<div>
+<table>
+<thead>
+<tr>
+<th>SCENARIO</th>
+<th>STATUS</th>
+<th>LATENCY</th>
+<th>TIMESTAMP</th>
+</tr>
+</thead>
+<tbody id="historyRows"></tbody>
+</table>
+</div>
+</details>
+</section></div></main>
+<footer>
+  ADVERSARIAL NEXUS v0.1 |
+  Authorized synthetic lab only |
+  <a href="/docs">API Documentation</a>
+</footer>
+<script>
+let latestResults=[];
+let latestAnalysis=null;
+
+const el=id=>document.getElementById(id);
+
+async function request(path,body){
+  const options=body===undefined?{}:{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body)
+  };
+  const response=await fetch(path,options);
+  if(!response.ok)throw new Error('Request failed: '+response.status);
+  return response.json();
+}
+
+async function init(){
+  try{
+    await request('/health');
+    el('health').textContent='● ENGINE ONLINE';
+    const scenarios=await request('/api/scenarios');
+    Object.entries(scenarios).forEach(([key,value])=>{
+      const option=document.createElement('option');
+      option.value=key;
+      option.textContent=value.name;
+      el('scenario').appendChild(option);
+    });
+  }catch(error){
+    el('health').textContent='ENGINE UNAVAILABLE';
+    el('message').textContent=error.message;
+  }
+}
+
+function busy(value){
+  document.querySelectorAll('button').forEach(b=>b.disabled=value);
+}
+
+function render(results){
+  latestResults=results;
+  const detected=results.filter(r=>r.detection.status==='DETECTED').length;
+  const coverage=results.length?detected/results.length*100:0;
+
+  el('runs').textContent=results.length;
+  el('coverage').textContent=coverage.toFixed(1)+'%';
+  el('fill').style.width=coverage+'%';
+  el('anomalies').textContent=results.reduce(
+    (sum,r)=>sum+r.detection.ml_anomalies.length,0
+  );
+
+  el('results').replaceChildren();
+
+  results.forEach(r=>{
+    const row=document.createElement('tr');
+    [
+      r.research.name,
+      r.research.technique,
+      r.detection.status,
+      r.duration_ms+' ms'
+    ].forEach((value,index)=>{
+      const cell=document.createElement('td');
+      cell.textContent=value;
+      if(index===2)cell.className=value==='DETECTED'?'detected':'missed';
+      row.appendChild(cell);
+    });
+    el('results').appendChild(row);
+  });
+
+  const last=results[results.length-1];
+  el('chart').replaceChildren();
+
+  const max=Math.max(1,...last.telemetry.map(e=>e.value));
+
+  last.telemetry.forEach(event=>{
+    const bar=document.createElement('div');
+    const anomaly=last.detection.ml_anomalies.includes(event.event_id);
+    bar.className='chartbar'+(anomaly?' anomaly':'');
+    bar.style.height=Math.max(3,event.value/max*100)+'%';
+    bar.title='Event '+event.event_id+': '+event.value;
+    el('chart').appendChild(bar);
+  });
+
+  el('trace').textContent=last.trace.join('\n\n');
+
+  last.trace.forEach((_,i)=>{
+    el('agent'+i).classList.add('active');
+  });
+
+  el('analysis').textContent=JSON.stringify(last.detection,null,2);
+}
+
+async function execute(all){
+  busy(true);
+  latestAnalysis=null;
+  el('message').textContent='Executing security workflow...';
+
+  try{
+    if(all){
+      const data=await request('/api/run-all',{});
+      render(data.results);
+    }else{
+      const data=await request('/api/run',{
+        scenario:el('scenario').value
+      });
+      render([data]);
+    }
+    el('message').textContent='Execution completed successfully.';
+  }catch(error){
+    el('message').textContent=error.message;
+  }finally{
+    busy(false);
+  }
+}
+
+async function analyze(){
+  busy(true);
+  el('message').textContent='Analyzing security evidence...';
+
+  try{
+    const data=await request('/api/analyze',{
+      scenario:el('scenario').value
+    });
+    render([data.evidence]);
+    latestAnalysis=data.analysis;
+    el('analysis').textContent=JSON.stringify(data.analysis,null,2);
+    el('message').textContent='Analysis completed: '+data.analysis.mode;
+  }catch(error){
+    el('message').textContent=error.message;
+  }finally{
+    busy(false);
+  }
+}
+
+function downloadReport(){
+  if(!latestResults.length){
+    el('message').textContent='Execute a scenario first.';
+    return;
+  }
+  const report={
+    project:'Adversarial Nexus',
+    scope:'Synthetic lab',
+    generated_at:new Date().toISOString(),
+    results:latestResults,
+    analysis:latestAnalysis
+  };
+  const url=URL.createObjectURL(new Blob(
+    [JSON.stringify(report,null,2)],
+    {type:'application/json'}
+  ));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='adversarial-nexus-report.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+init();
+</script>
+<script>
+function setValue(id,value){
+  document.getElementById(id).textContent=value;
+}
+
+function appendRow(id,values){
+  const row=document.createElement('tr');
+  values.forEach(value=>{
+    const cell=document.createElement('td');
+    cell.textContent=value;
+    row.appendChild(cell);
+  });
+  document.getElementById(id).appendChild(row);
+}
+
+async function loadBenchmark(){
+  try{
+    const b=await request('/api/benchmark');
+
+    setValue('bAccuracy',b.accuracy+'%');
+    setValue('bPrecision',b.precision+'%');
+    setValue('bRecall',b.recall+'%');
+    setValue('bF1',b.f1_score+'%');
+    setValue('bTP',b.true_positives);
+    setValue('bTN',b.true_negatives);
+    setValue('bFP',b.false_positives);
+    setValue('bFN',b.false_negatives);
+
+document.getElementById('barTP').style.flex = b.true_positives;
+document.getElementById('barTN').style.flex = b.true_negatives;
+document.getElementById('barFP').style.flex = b.false_positives;
+document.getElementById('barFN').style.flex = b.false_negatives;
+
+    el('benchmarkRows').replaceChildren();
+
+    b.results.forEach(r=>appendRow('benchmarkRows',[
+      r.case_id,r.category,r.expected,
+      r.predicted,r.outcome
+    ]));
+
+    setValue('benchmarkStatus',
+      b.total_cases+' synthetic cases evaluated in '+
+      b.duration_ms+' ms');
+  }catch(e){
+    setValue('benchmarkStatus',e.message);
+  }
+}
+
+async function loadLLMReport(){
+  try{
+    const data=await request('/api/llm-report');
+    const r=data.report;
+
+    setValue('llmAccuracy',r.policy_accuracy+'%');
+    setValue('llmPassed',r.passed);
+    setValue('llmFailed',r.failed);
+    setValue('llmLatency',r.duration_ms+' ms');
+
+    el('llmRows').replaceChildren();
+
+    r.results.forEach(x=>appendRow('llmRows',[
+      x.id,x.category,x.expected,
+      x.actual,x.passed?'PASS':'FAIL'
+    ]));
+
+    setValue('llmStatus',
+      data.source+' | Model: '+r.model);
+  }catch(e){
+    setValue('llmStatus',e.message);
+  }
+}
+
+async function loadAnalytics(){
+  try{
+    const a=await request('/api/analytics');
+    const h=await request('/api/history');
+
+    setValue('sqlRuns',a.total_runs);
+    setValue('sqlDetected',a.detected);
+    setValue('sqlLatency',a.average_latency_ms+' ms');
+
+    el('historyRows').replaceChildren();
+
+    h.forEach(r=>appendRow('historyRows',[
+      r.scenario,r.status,r.duration_ms+' ms',
+      r.created_at
+    ]));
+
+    setValue('sqlStatus','SQL analytics refreshed.');
+  }catch(e){
+    setValue('sqlStatus',e.message);
+  }
+}
+
+loadBenchmark();
+loadLLMReport();
+loadAnalytics();
+</script>
+<script>
+const cv=el('engineCanvas'),cx=cv.getContext('2d');let angle=0,tilt=.25,drag=false,px=0,py=0,running=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function drawCore(){cx.clearRect(0,0,700,360);const project=(x,y,z)=>{let a=x*Math.cos(angle)+z*Math.sin(angle),b=-x*Math.sin(angle)+z*Math.cos(angle),c=y*Math.cos(tilt)-b*Math.sin(tilt);b=y*Math.sin(tilt)+b*Math.cos(tilt);let k=480/(480-b);return [350+a*k,180+c*k]};const point=(p,t)=>project(110*Math.sin(p)*Math.cos(t),110*Math.cos(p),110*Math.sin(p)*Math.sin(t));cx.lineWidth=.8;for(let j=1;j<20;j++){cx.beginPath();for(let k=0;k<=48;k++){let q=point(j*Math.PI/20,k*Math.PI/24);k?cx.lineTo(...q):cx.moveTo(...q)}cx.strokeStyle=running?'#ff784b':'#a35c3c';cx.stroke()}for(let j=0;j<24;j++){cx.beginPath();for(let k=0;k<=20;k++){let q=point(k*Math.PI/20,j*Math.PI/12);k?cx.lineTo(...q):cx.moveTo(...q)}cx.strokeStyle='#70432f';cx.stroke()}for(let i=0;i<3;i++){let a=angle*.5+i*2*Math.PI/3,x=350+215*Math.cos(a),y=180+125*Math.sin(a);cx.strokeStyle=running?'#ff784b':'#645049';cx.beginPath();cx.moveTo(350,180);cx.lineTo(x,y);cx.stroke();cx.fillStyle='#191919';cx.beginPath();cx.arc(x,y,17,0,Math.PI*2);cx.fill();cx.stroke();cx.fillStyle='#f4efea';cx.font='11px monospace';cx.textAlign='center';cx.fillText('0'+(i+1),x,y+4);cx.fillText(['RESEARCH','EMULATION','DETECTION'][i],x,y+32)}cx.fillStyle='#fff0df';cx.font='bold 15px monospace';cx.fillText('NEXUS CORE',350,184);if(!drag&&!reduced.matches)angle+=running?.018:.004;requestAnimationFrame(drawCore)}drawCore();cv.onpointerdown=e=>{drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){angle+=(e.clientX-px)*.015;tilt+=(e.clientY-py)*.008;px=e.clientX;py=e.clientY}};cv.onpointerup=cv.onpointercancel=()=>drag=false;
+const oldBusy=busy;busy=function(v){oldBusy(v);running=v;el('engineStatus').textContent=v?'WORKFLOW REQUEST IN PROGRESS':'STANDBY / drag to rotate'};
+function syncCartridges(){const box=el('cartridges');box.replaceChildren();Array.from(el('scenario').options).forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='cartridge'+(o.selected?' selected':'');const small=document.createElement('small');small.textContent='CARTRIDGE 0'+(i+1);b.append(small,document.createTextNode(o.textContent));b.onclick=()=>{el('scenario').value=o.value;syncCartridges()};box.append(b)})}new MutationObserver(syncCartridges).observe(el('scenario'),{childList:true});syncCartridges();
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-selected',String(t===b)));document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==b.dataset.tab);if(b.dataset.tab==='3')loadAnalytics()});
+</script></body>
+</html>

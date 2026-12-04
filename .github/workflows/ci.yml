@@ -1,0 +1,37 @@
+﻿name: Adversarial Nexus Security CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    env:
+      ENABLE_LOCAL_LLM: "false"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate dependencies
+        run: pip check
+
+      - name: Run automated tests
+        run: python -m pytest tests -q
+
+      - name: Static security analysis
+        run: python -m bandit -r backend -ll

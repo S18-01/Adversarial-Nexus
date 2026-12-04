@@ -1,0 +1,19 @@
+﻿.venv/
+.env
+.env.local
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+node_modules/
+.next/
+.vercel/
+
+# Local backups and sensitive files
+*.backup.html
+*.bak
+*.sqlite
+*.sqlite3
+*.log
+.env.*
+!.env.example

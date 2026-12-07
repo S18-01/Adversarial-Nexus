@@ -104,3 +104,20 @@ def test_upgraded_dashboard():
     assert "Detection Engineering Benchmark" in response.text
     assert "Adversarial LLM Evaluation" in response.text
     assert "Persistent Security Analytics" in response.text
+
+def test_log_benchmark_endpoint():
+    response = client.get("/api/benchmark/logs")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total_cases"] == 16
+    assert data["nexus"]["f1_score"] > data["static_baseline"]["f1_score"]
+
+def test_run_returns_mitre_findings():
+    response = client.post("/api/run", json={"scenario": "cloud_policy"})
+    detection = response.json()["detection"]
+    assert "cloud_bulk_object_read" in detection["rules_fired"]
+    assert detection["events_analyzed"] > 100
+
+def test_all_scenarios_detected():
+    response = client.post("/api/run-all")
+    assert response.json()["detected"] == 4

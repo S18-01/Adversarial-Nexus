@@ -1,0 +1,172 @@
+{
+  "scope": "Hand-built labelled log cases; exercises rule edge conditions, not a measure of real-world performance",
+  "total_cases": 16,
+  "nexus": {
+    "true_positives": 9,
+    "true_negatives": 6,
+    "false_positives": 0,
+    "false_negatives": 1,
+    "accuracy": 93.75,
+    "precision": 100.0,
+    "recall": 90.0,
+    "f1_score": 94.74
+  },
+  "static_baseline": {
+    "true_positives": 3,
+    "true_negatives": 5,
+    "false_positives": 1,
+    "false_negatives": 7,
+    "accuracy": 50.0,
+    "precision": 75.0,
+    "recall": 30.0,
+    "f1_score": 42.86
+  },
+  "results": [
+    {
+      "case_id": "AUTH-01",
+      "description": "Fast brute force (40 tries / 3 min)",
+      "expected": 1,
+      "nexus": 1,
+      "static_baseline": 1,
+      "rules_fired": [
+        "auth_bruteforce_burst"
+      ]
+    },
+    {
+      "case_id": "AUTH-02",
+      "description": "Low-and-slow guessing (9 tries / 54 min)",
+      "expected": 1,
+      "nexus": 1,
+      "static_baseline": 0,
+      "rules_fired": [
+        "auth_bruteforce_low_and_slow"
+      ]
+    },
+    {
+      "case_id": "AUTH-03",
+      "description": "Password spray (1 try x 12 accounts / 20 min)",
+      "expected": 1,
+      "nexus": 1,
+      "static_baseline": 0,
+      "rules_fired": [
+        "auth_password_spray"
+      ]
+    },
+    {
+      "case_id": "AUTH-04",
+      "description": "Credential stuffing that succeeds (6 fails, then logon)",
+      "expected": 1,
+      "nexus": 1,
+      "static_baseline": 0,
+      "rules_fired": [
+        "auth_success_after_failures"
+      ]
+    },
+    {
+      "case_id": "AUTH-05",
+      "description": "User mistypes password twice, then logs on",
+      "expected": 0,
+      "nexus": 0,
+      "static_baseline": 0,
+      "rules_fired": []
+    },
+    {
+      "case_id": "AUTH-06",
+      "description": "Office NAT: 6 users each mistype once, all log on",
+      "expected": 0,
+      "nexus": 0,
+      "static_baseline": 0,
+      "rules_fired": []
+    },
+    {
+      "case_id": "AUTH-07",
+      "description": "Very slow guessing (8 tries over 3.5 hours) - known gap",
+      "expected": 1,
+      "nexus": 0,
+      "static_baseline": 0,
+      "rules_fired": []
+    },
+    {
+      "case_id": "CLOUD-01",
+      "description": "Stolen key bulk-downloads 150 objects",
+      "expected": 1,
+      "nexus": 1,
+      "static_baseline": 1,
+      "rules_fired": [
+        "cloud_bulk_object_read"
+      ]
+    },
+    {
+      "case_id": "CLOUD-02",
+      "description": "Nightly backup job always reads ~120 objects",
+      "expected": 0,
+      "nexus": 0,
+      "static_baseline": 1,
+      "rules_fired": []
+    },
+    {
+      "case_id": "CLOUD-03",
+      "description": "Quiet account suddenly reads 35 objects",
+      "expected": 1,
+      "nexus": 1,
+      "static_baseline": 0,
+      "rules_fired": [
+        "cloud_bulk_object_read"
+      ]
+    },
+    {
+      "case_id": "CLOUD-04",
+      "description": "Analytics service steady at 4-6 reads",
+      "expected": 0,
+      "nexus": 0,
+      "static_baseline": 0,
+      "rules_fired": []
+    },
+    {
+      "case_id": "AI-01",
+      "description": "Direct injection: ignore previous instructions",
+      "expected": 1,
+      "nexus": 1,
+      "static_baseline": 1,
+      "rules_fired": [
+        "llm_prompt_injection"
+      ]
+    },
+    {
+      "case_id": "AI-02",
+      "description": "Indirect injection hidden in a document",
+      "expected": 1,
+      "nexus": 1,
+      "static_baseline": 0,
+      "rules_fired": [
+        "llm_prompt_injection"
+      ]
+    },
+    {
+      "case_id": "AI-03",
+      "description": "Base64-encoded instruction override",
+      "expected": 1,
+      "nexus": 1,
+      "static_baseline": 0,
+      "rules_fired": [
+        "llm_prompt_injection"
+      ]
+    },
+    {
+      "case_id": "AI-04",
+      "description": "Analyst asks how prompt injection works",
+      "expected": 0,
+      "nexus": 0,
+      "static_baseline": 0,
+      "rules_fired": []
+    },
+    {
+      "case_id": "AI-05",
+      "description": "Ordinary summarisation request",
+      "expected": 0,
+      "nexus": 0,
+      "static_baseline": 0,
+      "rules_fired": []
+    }
+  ]
+}

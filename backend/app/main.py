@@ -1,11 +1,11 @@
-﻿from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from backend.app.engine import SCENARIOS, run_scenario
 
 app = FastAPI(
     title="Adversarial Nexus",
     description="AI-driven security validation platform",
-    version="0.1.0"
+    version="0.2.0"
 )
 
 class ScenarioRequest(BaseModel):
@@ -15,7 +15,7 @@ class ScenarioRequest(BaseModel):
 def root():
     return {
         "project": "Adversarial Nexus",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "mode": "Controlled security lab"
     }
 
@@ -98,6 +98,12 @@ from backend.app.storage import save_run, analytics, history
 @app.get("/api/benchmark")
 def run_benchmark():
     return benchmark()
+
+from backend.app.log_benchmark import log_benchmark
+
+@app.get("/api/benchmark/logs")
+def run_log_benchmark():
+    return log_benchmark()
 
 @app.get("/api/analytics")
 def security_analytics():

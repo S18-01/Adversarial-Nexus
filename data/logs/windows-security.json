@@ -1,0 +1,819 @@
+[
+ {
+  "TimeCreated": "2026-11-30T09:02:02Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "f.dubois",
+  "IpAddress": "10.0.8.39",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:02:06Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "10.0.8.48",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:03:39Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "f.dubois",
+  "IpAddress": "10.0.8.17",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:03:46Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "d.kim",
+  "IpAddress": "10.0.8.53",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:08:07Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "m.garcia",
+  "IpAddress": "10.0.8.76",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:08:50Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "e.rossi",
+  "IpAddress": "10.0.8.34",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:09:08Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "f.dubois",
+  "IpAddress": "10.0.8.90",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:14:00Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "c.walsh",
+  "IpAddress": "10.0.8.90",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T09:15:30Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "l.novak",
+  "IpAddress": "10.0.8.82",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:16:46Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "c.walsh",
+  "IpAddress": "10.0.8.73",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:16:51Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "10.0.8.90",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:18:23Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "f.dubois",
+  "IpAddress": "10.0.8.18",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:19:37Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.70",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:22:16Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.54",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:26:15Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "c.walsh",
+  "IpAddress": "10.0.8.52",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:28:09Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "n.ali",
+  "IpAddress": "10.0.8.71",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:33:03Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "10.0.8.51",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:34:25Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "10.0.8.16",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:35:31Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "j.miller",
+  "IpAddress": "10.0.8.50",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:36:54Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "e.rossi",
+  "IpAddress": "10.0.8.43",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:37:12Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "f.dubois",
+  "IpAddress": "10.0.8.48",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:37:14Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "h.yamada",
+  "IpAddress": "10.0.8.77",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:37:24Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "e.rossi",
+  "IpAddress": "10.0.8.90",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:38:28Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "d.kim",
+  "IpAddress": "10.0.8.21",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:38:41Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "n.ali",
+  "IpAddress": "10.0.8.87",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:44:15Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "m.garcia",
+  "IpAddress": "10.0.8.31",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:44:34Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "f.dubois",
+  "IpAddress": "10.0.8.39",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:45:04Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.76",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:45:25Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "c.walsh",
+  "IpAddress": "10.0.8.61",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:46:34Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "h.yamada",
+  "IpAddress": "10.0.8.19",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:46:48Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.23",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:47:24Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.53",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:47:32Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "n.ali",
+  "IpAddress": "10.0.8.69",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:49:03Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "10.0.8.64",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:50:48Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "d.kim",
+  "IpAddress": "10.0.8.39",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:52:00Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "e.rossi",
+  "IpAddress": "10.0.8.84",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T09:53:10Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "j.miller",
+  "IpAddress": "10.0.8.24",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:54:08Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "r.okafor",
+  "IpAddress": "10.0.8.18",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T09:54:40Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.66",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T09:57:17Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "10.0.8.24",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:00:06Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "n.ali",
+  "IpAddress": "10.0.8.53",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:00:41Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "m.garcia",
+  "IpAddress": "10.0.8.65",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:01:00Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "a.patel",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:01:23Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "s.chen",
+  "IpAddress": "10.0.8.29",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:01:38Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "j.miller",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:02:16Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "s.chen",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:02:50Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "h.yamada",
+  "IpAddress": "10.0.8.23",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T10:02:54Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "m.garcia",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:03:32Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "r.okafor",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:03:38Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "h.yamada",
+  "IpAddress": "10.0.8.17",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:03:53Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "a.patel",
+  "IpAddress": "10.0.8.60",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T10:04:10Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "l.novak",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:04:48Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "d.kim",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:04:52Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "l.novak",
+  "IpAddress": "10.0.8.68",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:05:26Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "e.rossi",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:06:04Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:06:42Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:07:20Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "p.silva",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:07:28Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "l.novak",
+  "IpAddress": "10.0.8.72",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T10:07:58Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "h.yamada",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:08:36Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "f.dubois",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:09:14Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "n.ali",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:09:52Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "c.walsh",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:11:02Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "h.yamada",
+  "IpAddress": "10.0.8.60",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:11:05Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "j.miller",
+  "IpAddress": "192.0.2.66",
+  "LogonType": 10
+ },
+ {
+  "TimeCreated": "2026-11-30T10:11:06Z",
+  "EventID": 4672,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "j.miller",
+  "IpAddress": "192.0.2.66"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:11:39Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "d.kim",
+  "IpAddress": "10.0.8.84",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T10:13:33Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "p.silva",
+  "IpAddress": "10.0.8.62",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:14:30Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "j.miller",
+  "IpAddress": "10.0.8.77",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:15:52Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "n.ali",
+  "IpAddress": "10.0.8.40",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:15:57Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "f.dubois",
+  "IpAddress": "10.0.8.39",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T10:16:33Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "10.0.8.50",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:16:42Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "a.patel",
+  "IpAddress": "10.0.8.82",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:21:40Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "10.0.8.50",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:23:06Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "d.kim",
+  "IpAddress": "10.0.8.34",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:23:25Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.50",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:25:17Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.53",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:26:13Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "h.yamada",
+  "IpAddress": "10.0.8.33",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:27:09Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "d.kim",
+  "IpAddress": "10.0.8.89",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:27:51Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "s.chen",
+  "IpAddress": "10.0.8.31",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T10:29:30Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "d.kim",
+  "IpAddress": "10.0.8.66",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:30:05Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "r.okafor",
+  "IpAddress": "10.0.8.85",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:30:22Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "e.rossi",
+  "IpAddress": "10.0.8.44",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:31:53Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "a.patel",
+  "IpAddress": "10.0.8.39",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:35:18Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "p.silva",
+  "IpAddress": "10.0.8.53",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:35:45Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "n.ali",
+  "IpAddress": "10.0.8.58",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:37:00Z",
+  "EventID": 4625,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "d.kim",
+  "IpAddress": "10.0.8.39",
+  "LogonType": 3,
+  "Status": "0xC000006A"
+ },
+ {
+  "TimeCreated": "2026-11-30T10:37:26Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "m.garcia",
+  "IpAddress": "10.0.8.56",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:38:17Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "n.ali",
+  "IpAddress": "10.0.8.50",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:38:39Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.41",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:42:27Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "e.rossi",
+  "IpAddress": "10.0.8.45",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:45:03Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "l.novak",
+  "IpAddress": "10.0.8.15",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:45:25Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "j.miller",
+  "IpAddress": "10.0.8.26",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:50:31Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "t.nguyen",
+  "IpAddress": "10.0.8.37",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:53:53Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "a.patel",
+  "IpAddress": "10.0.8.45",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:54:33Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "k.berg",
+  "IpAddress": "10.0.8.88",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T10:56:31Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "h.yamada",
+  "IpAddress": "10.0.8.54",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:59:05Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "c.walsh",
+  "IpAddress": "10.0.8.68",
+  "LogonType": 3
+ },
+ {
+  "TimeCreated": "2026-11-30T10:59:25Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "h.yamada",
+  "IpAddress": "10.0.8.17",
+  "LogonType": 2
+ },
+ {
+  "TimeCreated": "2026-11-30T10:59:49Z",
+  "EventID": 4624,
+  "Computer": "WS-FIN-07.corp.local",
+  "TargetUserName": "p.silva",
+  "IpAddress": "10.0.8.22",
+  "LogonType": 2
+ }
+]

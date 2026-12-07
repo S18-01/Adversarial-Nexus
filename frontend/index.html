@@ -59,7 +59,7 @@
         <small>Scenario validation and technique mapping</small>
 </div>
 <div class="agent" id="agent1">02 / Emulation Agent
-        <small>Controlled synthetic telemetry generation</small>
+        <small>Replays real-format lab logs</small>
 </div>
 <div class="agent" id="agent2">03 / Detection Agent
         <small>Rule evaluation and ML anomaly analysis</small>
@@ -162,7 +162,29 @@
 </table>
 </div>
 </details>
-</section></div><div data-view="2" hidden=""><section class="panel" style="margin-top:18px">
+</section>
+<section class="panel" id="logBenchmark" style="margin-top:18px">
+<div class="eyebrow">VALIDATION / 02B</div>
+<h2 style="margin:8px 0">Log-Based Detection Benchmark</h2>
+<p style="font-size:12px">Nexus rules vs. a static-threshold baseline on labelled log cases</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>METHOD</th><th>ACCURACY</th><th>PRECISION</th><th>RECALL</th><th>F1</th><th>FP</th><th>FN</th></tr></thead>
+<tbody id="logBenchmarkSummary"></tbody>
+</table>
+</div>
+<button onclick="loadLogBenchmark()">Run Log Benchmark</button>
+<span id="logBenchmarkStatus" style="font-size:11px;margin-left:8px"></span>
+<details>
+<summary>View cases</summary>
+<div class="table-scroll">
+<table>
+<thead><tr><th>CASE</th><th>DESCRIPTION</th><th>EXPECTED</th><th>NEXUS</th><th>STATIC</th><th>RULES FIRED</th></tr></thead>
+<tbody id="logBenchmarkRows"></tbody>
+</table>
+</div>
+</details>
+</div><div data-view="2" hidden=""><section class="panel" style="margin-top:18px">
 <div class="eyebrow">AI ASSURANCE / 03</div>
 <h2 style="margin-top:15px">Adversarial LLM Evaluation</h2>
 <p>Recorded evaluation from actual local model inference.
@@ -444,6 +466,24 @@ document.getElementById('barFN').style.flex = b.false_negatives;
       b.duration_ms+' ms');
   }catch(e){
     setValue('benchmarkStatus',e.message);
+  }
+}
+
+async function loadLogBenchmark(){
+  try{
+    const b=await request('/api/benchmark/logs');
+    el('logBenchmarkSummary').replaceChildren();
+    [['Nexus rules',b.nexus],['Static thresholds',b.static_baseline]].forEach(([name,m])=>
+      appendRow('logBenchmarkSummary',[name,m.accuracy+'%',m.precision+'%',
+        m.recall+'%',m.f1_score+'%',m.false_positives,m.false_negatives]));
+    el('logBenchmarkRows').replaceChildren();
+    b.results.forEach(r=>appendRow('logBenchmarkRows',[
+      r.case_id,r.description,r.expected,r.nexus,r.static_baseline,
+      r.rules_fired.join(', ')||'-'
+    ]));
+    setValue('logBenchmarkStatus',b.total_cases+' labelled cases in '+b.duration_ms+' ms');
+  }catch(e){
+    setValue('logBenchmarkStatus',e.message);
   }
 }
 

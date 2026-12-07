@@ -1,39 +1,73 @@
-﻿from typing import TypedDict
+from typing import TypedDict
 from langgraph.graph import StateGraph, START, END
 from sklearn.ensemble import IsolationForest
 from time import perf_counter
 from uuid import uuid4
+from datetime import timedelta
+
+from backend.app.telemetry import load_log
+from backend.app.detections import run_detections, score_prompt
 
 SCENARIOS = {
     "authentication": {
-        "name": "Authentication Anomaly",
+        "name": "SSH Brute Force",
         "mitre": "T1110",
         "severity": "HIGH",
-        "events": [1, 2, 1, 3, 2, 35],
-        "threshold": 10
+        "log_source": "auth.log",
+        "description": "Burst and low-and-slow password guessing against a Linux bastion"
     },
     "access_control": {
-        "name": "Unauthorized Access Simulation",
+        "name": "Password Spray to Admin Logon",
         "mitre": "T1078",
-        "severity": "HIGH",
-        "events": [0, 1, 0, 1, 2, 18],
-        "threshold": 5
+        "severity": "CRITICAL",
+        "log_source": "windows-security.json",
+        "description": "Password spray across 15 accounts, then an RDP logon with admin rights"
     },
     "cloud_policy": {
-        "name": "Cloud Policy Violation",
+        "name": "Cloud Credential Abuse and Data Theft",
         "mitre": "T1530",
         "severity": "CRITICAL",
-        "events": [1, 0, 2, 1, 0, 25],
-        "threshold": 8
+        "log_source": "cloudtrail.json",
+        "description": "Console sign-in without MFA from a new IP, then bulk S3 downloads"
     },
     "ai_security": {
-        "name": "AI Instruction Boundary Test",
+        "name": "LLM Prompt Injection",
         "mitre": "AML.T0051",
         "severity": "HIGH",
-        "events": [0, 1, 1, 0, 2, 20],
-        "threshold": 5
+        "log_source": "llm-gateway.jsonl",
+        "description": "Direct, encoded and indirect prompt-injection attempts on an LLM gateway"
     }
 }
+
+BUCKET = timedelta(minutes=5)
+
+
+def _signal(event):
+    """How much one event counts toward the anomaly time series."""
+    if event["action"] == "authentication" and event["outcome"] == "failure":
+        return 1
+    if event["action"] in ("object_read", "storage_enumeration", "privileged_logon"):
+        return 1
+    if event["action"] == "prompt":
+        return score_prompt(event["attrs"].get("prompt", ""))[0]
+    return 0
+
+
+def _time_series(events):
+    """Bucket suspicious-signal volume into 5-minute windows."""
+    if not events:
+        return []
+    origin = events[0]["ts"]
+    size = int((events[-1]["ts"] - origin) / BUCKET) + 1
+    values = [0] * size
+    for event in events:
+        values[int((event["ts"] - origin) / BUCKET)] += _signal(event)
+    return [
+        {"event_id": i + 1, "value": v,
+         "window_start": (origin + i * BUCKET).isoformat()}
+        for i, v in enumerate(values)
+    ]
+
 
 class AgentState(TypedDict, total=False):
     scenario: str
@@ -41,6 +75,7 @@ class AgentState(TypedDict, total=False):
     telemetry: list
     detection: dict
     trace: list
+    events: list
 
 def research_agent(state: AgentState):
     scenario = SCENARIOS[state["scenario"]]
@@ -50,6 +85,7 @@ def research_agent(state: AgentState):
             "name": scenario["name"],
             "technique": scenario["mitre"],
             "severity": scenario["severity"],
+            "log_source": scenario["log_source"],
             "scope": "Synthetic authorized lab"
         },
         "trace": ["Research Agent: scenario validated"]
@@ -57,54 +93,54 @@ def research_agent(state: AgentState):
 
 def emulation_agent(state: AgentState):
     scenario = SCENARIOS[state["scenario"]]
-
-    telemetry = [
-        {"event_id": i + 1, "value": value}
-        for i, value in enumerate(scenario["events"])
-    ]
+    events = load_log(scenario["log_source"])
 
     return {
-        "telemetry": telemetry,
+        "events": events,
+        "telemetry": _time_series(events),
         "trace": state["trace"] + [
-            "Emulation Agent: synthetic telemetry generated"
+            f"Emulation Agent: replayed {len(events)} records from "
+            f"{scenario['log_source']}"
         ]
     }
 
 def detection_agent(state: AgentState):
-    scenario = SCENARIOS[state["scenario"]]
-    values = [[event["value"]] for event in state["telemetry"]]
+    events = state["events"]
+    findings = run_detections(events)
+    values = [[point["value"]] for point in state["telemetry"]]
 
-    model = IsolationForest(
-        contamination=0.17,
-        random_state=42,
-        n_estimators=50
-    )
-
-    predictions = model.fit_predict(values)
-
-    anomalies = [
-        i + 1 for i, value in enumerate(predictions)
-        if value == -1
-    ]
-
-    alerts = [
-        event for event in state["telemetry"]
-        if event["value"] >= scenario["threshold"]
-    ]
+    anomalies = []
+    if len(values) >= 4:
+        model = IsolationForest(
+            contamination=0.1,
+            random_state=42,
+            n_estimators=100
+        )
+        predictions = model.fit_predict(values)
+        anomalies = [
+            state["telemetry"][i]["event_id"]
+            for i, value in enumerate(predictions)
+            if value == -1 and state["telemetry"][i]["value"] > 0
+        ]
 
     return {
         "detection": {
-            "status": "DETECTED" if alerts else "MISSED",
-            "alerts": alerts,
+            "status": "DETECTED" if findings else "MISSED",
+            "findings": findings,
+            "alerts": findings,
+            "rules_fired": sorted({f["rule_id"] for f in findings}),
             "ml_anomalies": anomalies,
-            "events_analyzed": len(values),
+            "events_analyzed": len(events),
             "recommendation": (
-                "Review anomalous activity and validate "
-                "the associated defensive control."
+                findings[0]["description"] + ". Investigate the affected entity "
+                "and contain it if the activity is not authorised."
+                if findings else
+                "No rule fired. Review detection coverage for this technique."
             )
         },
         "trace": state["trace"] + [
-            "Detection Agent: rules and ML analysis completed"
+            f"Detection Agent: {len(findings)} rule findings, "
+            f"{len(anomalies)} ML anomaly windows"
         ]
     }
 
@@ -128,6 +164,7 @@ def run_scenario(scenario: str):
     start = perf_counter()
 
     result = engine.invoke({"scenario": scenario})
+    result.pop("events", None)
 
     result["run_id"] = str(uuid4())
     result["duration_ms"] = round(

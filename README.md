@@ -1,4 +1,4 @@
-﻿# Adversarial Nexus
+# Adversarial Nexus
 
 **A detection-engineering lab that replays real-format security logs (Linux auth.log, Windows Security events, AWS CloudTrail and LLM gateway prompts), runs MITRE ATT&CK and ATLAS-mapped detection rules plus ML anomaly detection over them, and produces AI-written analyst summaries.**
 
@@ -8,6 +8,9 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-agents-1C3C3C)
 ![MITRE](https://img.shields.io/badge/MITRE-ATT%26CK%20%2B%20ATLAS-red)
 ![License](https://img.shields.io/badge/License-MIT-green)
+
+### [Live interactive demo](https://adversarial-nexus.vercel.app)
+Replay each lab attack through the real detection engine in your browser.
 
 <!-- Add a dashboard screenshot here once captured:
 ![Adversarial Nexus dashboard](docs/dashboard.png)

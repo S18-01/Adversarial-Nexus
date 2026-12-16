@@ -9,7 +9,7 @@
 ![MITRE](https://img.shields.io/badge/MITRE-ATT%26CK%20%2B%20ATLAS-red)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-### [Live interactive demo](https://adversarial-nexus.vercel.app)
+### ▶ [Live interactive demo](https://adversarial-nexus.vercel.app)
 Replay each lab attack through the real detection engine in your browser.
 
 <!-- Add a dashboard screenshot here once captured:

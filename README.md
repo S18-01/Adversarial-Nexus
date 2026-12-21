@@ -12,9 +12,7 @@
 ### ▶ [Live interactive demo](https://adversarial-nexus.vercel.app)
 Replay each lab attack through the real detection engine in your browser.
 
-<!-- Add a dashboard screenshot here once captured:
-![Adversarial Nexus dashboard](docs/dashboard.png)
--->
+[![Adversarial Nexus live demo](docs/screenshot.jpg)](https://adversarial-nexus.vercel.app)
 
 ---
 

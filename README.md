@@ -7,7 +7,6 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-agents-1C3C3C)
 ![MITRE](https://img.shields.io/badge/MITRE-ATT%26CK%20%2B%20ATLAS-red)
-![License](https://img.shields.io/badge/License-MIT-green)
 
 ### ▶ [Live interactive demo](https://adversarial-nexus.vercel.app)
 Replay each lab attack through the real detection engine in your browser.
@@ -163,7 +162,3 @@ tests/              pytest suite
 
 **Siddharth Muragundla**, Security Engineer
 [Portfolio](https://siddharth-muragundla.vercel.app) · [LinkedIn](https://www.linkedin.com/in/siddhum) · [GitHub](https://github.com/S18-01)
-
-## License
-
-[MIT](LICENSE)
